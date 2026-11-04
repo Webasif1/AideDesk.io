@@ -5,6 +5,9 @@ const initialState = {
   isAuthenticated: false,
   role: null, // 'admin', 'agent', 'customer'
   loading: false,
+  // Becomes true once the initial getMe() on app mount settles, either way.
+  // Route guards wait on this instead of `loading`.
+  authChecked: false,
   error: null,
 };
 
@@ -28,6 +31,9 @@ const authSlice = createSlice({
     setLoading: (state, action) => {
       state.loading = action.payload;
     },
+    setAuthChecked: (state, action) => {
+      state.authChecked = action.payload;
+    },
     setError: (state, action) => {
       state.error = action.payload;
     },
@@ -45,6 +51,7 @@ export const {
   setRole,
   setAuthStatus,
   setLoading,
+  setAuthChecked,
   setError,
   clearAuth,
 } = authSlice.actions;

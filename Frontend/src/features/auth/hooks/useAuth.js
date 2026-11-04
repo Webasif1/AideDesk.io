@@ -12,6 +12,7 @@ import {
 import {
   setUser,
   setLoading,
+  setAuthChecked,
   setRole,
   setError,
   clearAuth,
@@ -85,6 +86,7 @@ export const useAuth = () => {
       throw error;
     } finally {
       dispatch(setLoading(false));
+      dispatch(setAuthChecked(true));
     }
   }
 

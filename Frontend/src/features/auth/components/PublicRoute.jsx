@@ -1,11 +1,12 @@
-import { Navigate } from 'react-router-dom';
-import { useSelector } from 'react-redux';
+import { Navigate } from "react-router-dom";
+import { useSelector } from "react-redux";
+import FullPageLoader from "../../../components/ui/FullPageLoader";
 
 const PublicRoute = ({ children }) => {
-  // Inside PublicRoute or ProtectedRoute
-  const { user, loading } = useSelector((state) => state.auth);
+  const { user, authChecked } = useSelector((state) => state.auth);
 
-  if (loading) return <div className="...">Loading...</div>;
+  // See ProtectedRoute: wait only for the initial session check.
+  if (!authChecked) return <FullPageLoader />;
 
   // If user is logged in, redirect to dashboard
   if (user) {
